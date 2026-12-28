@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ comic.title }}{% if not comic.dated %} ({{ comic.long_date }}){% endif %}: SMBC picture description and joke explanation{% endblock %}
+{% block description %}Picture description and joke explanation for the SMBC comic “{{ comic.title }}” by Zach Weinersmith.{% endblock %}
+{% block type %}article{% endblock %}
+
+{% block content %}
+<article>
+    <h1 id="details" tabindex="-1">{{ comic.title }}</h1>
+    {% if comic.description %}
+    <h2 id="looks">What it looks like</h2>
+    <p>{{ comic.description }}</p>
+    {% endif %}
+    {% if comic.explanation %}
+    <h2 id="why">Why it’s funny</h2>
+    <p>{{ comic.explanation }}</p>
+    {% endif %}
+
+    <nav aria-label="Return to reading">
+        <p><a href="{{ root }}{{ comic.path }}#more-comics">Back to comic navigation</a></p>
+        {% if is_latest %}
+        <p><a href="{{ root }}index.html#recent">Back to recent comics</a></p>
+        {% endif %}
+    </nav>
+</article>
+{% endblock %}

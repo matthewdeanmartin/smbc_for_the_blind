@@ -1,0 +1,19 @@
+[project]
+name = "smbc-for-the-blind"
+version = "0.1.0"
+description = "Text-only SMBC comics for screen readers"
+requires-python = ">=3.14"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pydantic>=2,<3",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C", "B"]
+ignore = ["E501", "C901"]
