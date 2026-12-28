@@ -40,9 +40,9 @@ page. It has not been tried with a real screen reader yet.
 
 ## Publishing
 
-Get the author's permission before publishing the transcripts or the site. Set
-the repository's Pages source to GitHub Actions, then run **Deploy Blind SMBC Site
-to GH Pages** manually from the Actions tab.
+Zach Weinersmith [gave permission to keep the site online](https://bsky.app/profile/zachweinersmith.bsky.social/post/3n5qsxfyn2c2c)
+on December 28, 2026. To publish a new build, run **Deploy Blind SMBC Site to GH Pages**
+manually from the Actions tab.
 
 The workflow runs the same `make web-gen` command as a local build. The generator
 reads `blind_smbc/site-data.zip` directly.
